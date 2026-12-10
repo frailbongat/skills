@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Experience First
 
-Ported from pstack's `principle-experience-first` (MIT, Lauren Tan, commit d0ef80d) for Claude Code.
+Ported from pstack's `principle-experience-first` (MIT, Lauren Tan, cursor/plugins commit 688d288) for Claude Code.
 
 When implementation convenience conflicts with user delight, choose delight.
 

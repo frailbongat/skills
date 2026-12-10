@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Outcome-Oriented Execution
 
-Ported from pstack's `principle-outcome-oriented-execution` (MIT, Lauren Tan, commit d0ef80d) for Claude Code.
+Ported from pstack's `principle-outcome-oriented-execution` (MIT, Lauren Tan, cursor/plugins commit 688d288) for Claude Code.
 
 Optimize for the intended, verifiable end state rather than preserving smooth intermediate states.
 

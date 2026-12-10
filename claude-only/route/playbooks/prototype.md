@@ -1,6 +1,6 @@
 ### Prototype
 
-<!-- Ported from pstack (MIT, Lauren Tan, commit d0ef80d). No changes. -->
+<!-- Ported from pstack (MIT, Lauren Tan, cursor/plugins commit 688d288) for Claude Code in T3. Changes: subagents are T3 delegates per the t3-delegation skill, model defaults read `~/.claude/rules/pstack-models.md`, and cursor-team-kit, Cursor cloud agent, and Cursor `/loop` mentions became the local skills, T3 delegates, and `Monitor`. -->
 
 **You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.**
 
