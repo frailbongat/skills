@@ -1,14 +1,14 @@
 ### Bug fix
 
-<!-- Ported from pstack (MIT, Lauren Tan, commit d0ef80d). Changes: the default bug-fix model became `claude-fable-5-1` at xhigh thinking. Step 3 runs `architect` only when step 2's `how` leaves more than one valid shape for the change, to cut agent launches per task, the user's call on 2026-10-14. -->
+<!-- Ported from pstack (MIT, Lauren Tan, cursor/plugins commit 688d288) for Claude Code in T3. Changes: subagents are T3 delegates per the t3-delegation skill, model defaults read `~/.claude/rules/pstack-models.md`, and cursor-team-kit, Cursor cloud agent, and Cursor `/loop` mentions became the local skills, T3 delegates, and `Monitor`. The implementation step ends every delegate brief with the HARD RULE secrets block. -->
 
-**You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead.
+**You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead. Pick each subagent's reasoning level for the job, per the Subagents section.
 
 Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix. It does not ship. When evidence refutes a hypothesis, revert what it motivated. The smallest change the evidence justifies ships, nothing more.
 
 1. Reproduce it yourself on the matching surface via the control skill (Non-negotiables), even when a debug or instrumentation protocol says to ask the user to reproduce. Ask the user only with a stated, specific reason the control surface cannot reach the target, and only after driving it as far as it goes. If it won't reproduce directly, synthesize the trigger, tighten conditions, or instrument until it fires.
-2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with `how` over the affected subsystem and the **why** skill for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with the `/loop` command. Confirm the surviving *mechanism* with runtime evidence before any step-3 architect fan-out.
-3. Plan the fix. If it crosses a function boundary and step 2's `how` leaves more than one valid shape for the change, `architect` first. Delegate implementation to a subagent using your configured bug-fix model (default `claude-fable-5-1` at xhigh thinking) with a specific scope.
+2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with a trace of the affected subsystem and the **why** skill for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with a `Monitor` watch. Confirm the surviving *mechanism* with runtime evidence before step 3's `architect` or an `interrogate` fan-out.
+3. Plan the fix. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured bug-fix model (default `claude-opus-5-5`, effort per `~/.claude/rules/pstack-models.md`) with a specific scope.
    Every brief you send that subagent ends with this block, pasted verbatim:
 
    ```

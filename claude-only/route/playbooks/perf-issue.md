@@ -1,11 +1,11 @@
 ### Perf issue
 
-<!-- Ported from pstack (MIT, Lauren Tan, commit d0ef80d). Changes: the default perf-issue model became `claude-fable-5-1` at xhigh thinking. -->
+<!-- Ported from pstack (MIT, Lauren Tan, cursor/plugins commit 688d288) for Claude Code in T3. Changes: subagents are T3 delegates per the t3-delegation skill, model defaults read `~/.claude/rules/pstack-models.md`, and cursor-team-kit, Cursor cloud agent, and Cursor `/loop` mentions became the local skills, T3 delegates, and `Monitor`. -->
 
 **You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
 
 1. Capture a baseline trace via the matching control skill. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
-2. `how` to ground hypotheses. Don't claim a perf ceiling without running it first.
+2. Trace the code to ground hypotheses. Don't claim a perf ceiling without running it first.
    Try the performance mantras in order, cheapest first:
    1. Don't do it. Stop work whose result nothing uses rather than cheapening it.
    2. Do it, but don't do it again.
@@ -16,18 +16,7 @@
    7. Do it cheaper.
 
    When an earlier mantra meets the target, stop.
-3. Plan the fix from the trace. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured perf-issue model (default `claude-fable-5-1` at xhigh thinking). Review the diff. Capture a post-fix trace.
-   Every brief you send that subagent ends with this block, pasted verbatim:
-
-   ```
-   HARD RULE — never print a secret:
-   - No cat/grep/head/tail/less/sed on `.env*` or `~/.config/litflows-secrets/*`, even through a redactor.
-   - No env, printenv, export -p, set -x, or process.env logging.
-   - No ariaSnapshot, page.content(), HTML dumps or traces of a page with a filled password field.
-   - No `convex env get` on a secret; use `convex env list | grep -c '^NAME'`.
-   - Check keys only with `grep -c '^NAME=' <file>` or `test -n "$NAME"`.
-   - If something leaks, stop and name the key, never the value.
-   ```
+3. Plan the fix from the trace. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured perf-issue model (default `claude-opus-5-5`, effort per `~/.claude/rules/pstack-models.md`). Pick each subagent's reasoning level for the job, per the Subagents section. Review the diff. Capture a post-fix trace.
    Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
 4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
 5. Cite the measurement in the PR.
